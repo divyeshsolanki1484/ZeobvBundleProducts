@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/zeobvbundleproducts/administration/",
+  "entryPoints": {
+    "zeobv-bundle-products": {
+      "css": [
+        "/bundles/zeobvbundleproducts/administration/assets/zeobv-bundle-products-DVYNJcmS.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/zeobvbundleproducts/administration/assets/zeobv-bundle-products-BB59XsV2.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

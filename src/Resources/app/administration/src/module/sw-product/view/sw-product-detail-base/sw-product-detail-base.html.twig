@@ -1,0 +1,107 @@
+{% block sw_product_detail_base_category_card %}
+    {% parent %}
+    <sw-card v-if="!product.childCount" :title="$tc('sw-product.detailBase.cardTitleBundleProducts')" :isLoading="loading.product">
+        <sw-single-select
+            v-model:value="zeobvBundleProductPriceMode"
+            class="zeobv-bundle-product-connections-grid-select"
+            size="large"
+            :options="priceModes"
+        ></sw-single-select>
+
+        <zeobv-bundle-product-connections-grid
+            :discount="zeobvBundleProductsDiscountPercentage"
+            :loading="loading.product"
+            :showDiscountField="showDiscountField"
+            :product="product"
+            :products-in-bundle="productsInBundle"
+            :allow-quantity-selection="showAllowQtySelectionSwitch && zeobvBundleProductsAllowQtySelection"
+            :allow-item-selection="showAllowItemSelectionSwitch && zeobvBundleProductsAllowItemSelection"
+            :onAddNewRow="onAddNewRow"
+            @item-delete="onItemDelete"
+            @update:discount="onDiscountUpdated"
+            @updated="onBundleConnectionsUpdated"
+        >
+        </zeobv-bundle-product-connections-grid>
+
+        <div class="zeobv-bundle-product-connections-grid-switches">
+            <mt-switch
+                v-if="showShowBundleProductsOnStorefrontSwitch"
+                v-model="zeobvBundleProductsShowOnStorefront"
+                class="zeobv-bundle-product-connections-grid-switch"
+                :error="productExtensionsError"
+                :label="$tc('sw-product.bundle.field.productBundleShowOnStorefrontSwitchLabel')"
+            ></mt-switch>
+            
+            <mt-switch
+                v-if="showAllowItemSelectionSwitch"
+                v-model="zeobvBundleProductsAllowItemSelection"
+                class="zeobv-bundle-product-connections-grid-switch"
+                :error="productExtensionsError"
+                :label="$tc('sw-product.bundle.field.allowItemSelection')"
+            ></mt-switch>
+
+            <mt-switch
+                v-if="showAllowQtySelectionSwitch"
+                v-model="zeobvBundleProductsAllowQtySelection"
+                class="zeobv-bundle-product-connections-grid-switch"
+                :error="productExtensionsError"
+                :label="$tc('sw-product.bundle.field.allowQtySelection')"
+            ></mt-switch>
+
+            <mt-switch
+                v-if="showOfferBundleOptionallySwitch"
+                v-model="zeobvBundleProductsOfferBundleOptionally"
+                class="zeobv-bundle-product-connections-grid-switch"
+                :error="productExtensionsError"
+                :label="$tc('sw-product.bundle.field.offerBundleOptionally')"
+            ></mt-switch>
+
+            <mt-switch
+                v-if="showShowItemPricesOnStorefrontSwitch"
+                v-model="zeobvBundleProductsShowItemPricesOnStorefront"
+                class="zeobv-bundle-product-connections-grid-switch"
+                :error="productExtensionsError"
+                :label="$tc('sw-product.bundle.field.productBundleShowItemPricesOnStorefrontSwitchLabel')"
+            ></mt-switch>
+
+            <mt-switch
+                v-if="showShowTotalPriceOnStorefrontSwitch"
+                v-model="zeobvBundleProductsShowItemsTotalPriceOnStorefront"
+                class="zeobv-bundle-product-connections-grid-switch"
+                :error="productExtensionsError"
+                :label="$tc('sw-product.bundle.field.productBundleShowTotalItemPriceOnStorefrontSwitchLabel')"
+            ></mt-switch>
+        </div>
+
+        <div v-if="pickwareFound && productsInBundle.length > 0" class="zeobv-bundle-product-connections-grid-availability">
+            <strong>{{ $tc('sw-product.detailBase.bundleVirtualAvailability') }}</strong>
+
+            <div class="zeobv-bundle-product-connections-grid-availability-fields">
+                <mt-text-field
+                    v-model="product.stock"
+                    :disabled="true"
+                    :label="$tc('sw-product.bundle.field.virtualStock')"
+                ></mt-text-field>
+                
+                <mt-text-field
+                    v-model="product.availableStock"
+                    :disabled="true"
+                    :label="$tc('sw-product.bundle.field.virtualAvailableStock')"
+                ></mt-text-field>
+                
+                <mt-switch-field
+                    v-model="product.available"
+                    :disabled="true"
+                    :label="$tc('sw-product.bundle.field.virtualAvailable')"
+                ></mt-switch-field>
+                
+                <mt-switch-field
+                    v-model="product.isCloseout"
+                    :label="$tc('sw-product.settingsForm.labelIsCloseout')"
+                    :help-text="$tc('sw-product.settingsForm.isCloseoutHelpText')"
+                    :disabled="true"
+                />
+            </div>
+        </div>
+    </sw-card>
+{% endblock %}

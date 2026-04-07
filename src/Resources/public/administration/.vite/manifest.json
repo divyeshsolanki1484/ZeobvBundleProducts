@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/zeobv-bundle-products-BB59XsV2.js",
+    "name": "zeobv-bundle-products",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/zeobv-bundle-products-DVYNJcmS.css"
+    ]
+  }
+}
