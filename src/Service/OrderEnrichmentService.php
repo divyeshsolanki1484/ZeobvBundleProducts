@@ -317,7 +317,7 @@ class OrderEnrichmentService
         $salesChannelId = $order->getSalesChannelId();
         $currencyId = $order->getCurrencyId();
         $languageId = $order->getLanguageId();
-        $customerId = $order->getOrderCustomer()->getCustomerId();
+        $customerId = $order->getOrderCustomer()?->getCustomerId();
 
         $token = $order->getId();
 

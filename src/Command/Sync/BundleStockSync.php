@@ -106,11 +106,17 @@ class BundleStockSync extends Command
                 SELECT bundle_product_id, GROUP_CONCAT(HEX(product_id) SEPARATOR ',') as product_ids
                 FROM zeobv_product_bundle_connection
                 GROUP BY bundle_product_id
-                LIMIT {$batchSize}
-                OFFSET {$offset}
+                LIMIT :limit
+                OFFSET :offset
             SQL;
 
-            $result = $this->connection->fetchAllAssociative($sql);
+            $result = $this->connection->fetchAllAssociative($sql, [
+                'limit' => $batchSize,
+                'offset' => $offset,
+            ], [
+                'limit' => \Doctrine\DBAL\ParameterType::INTEGER,
+                'offset' => \Doctrine\DBAL\ParameterType::INTEGER,
+            ]);
 
             yield $result;
 
