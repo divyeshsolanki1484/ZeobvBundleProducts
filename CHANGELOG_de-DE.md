@@ -1,3 +1,9 @@
+# 3.0.17
+
+-   Absturz bei der Erstellung von Bestelldokumenten behoben, wenn der Pickware ProductSetBundle-Autoloader fehlschlägt (OrderUpdater-Klasse nicht gefunden).
+-   Sortierung von Bundle-Produkten in Lieferscheinen bei Teillieferungen korrigiert — Unterpositionen werden jetzt korrekt unter dem übergeordneten Bundle angezeigt.
+-   Verbesserte Sortierstabilität für Bestellpositionen bei der Dokumentenerstellung.
+
 # 3.0.16
 
 -   Problem behoben, bei dem die Sprachauswahl im Adminbereich nach dem Speichern eines Bundle-Produkts zurückgesetzt wurde, verursacht durch unbeabsichtigte Änderung des globalen API-Kontexts während der mehrsprachigen Bundle-Feld-Synchronisation.

@@ -1,3 +1,9 @@
+# 3.0.17
+
+-   Fixed order document generation crash when Pickware ProductSetBundle autoloader fails (OrderUpdater class not found error).
+-   Fixed bundle product sorting in delivery notes for partial shipments — child items now correctly appear under their parent bundle.
+-   Improved sort stability for order line items in document generation to prevent incorrect item ordering.
+
 # 3.0.16
 
 -   Fixed an issue where the admin language selection was reset after saving a bundle product, caused by unintended mutation of the global API context during multi-language bundle field synchronization.

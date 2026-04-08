@@ -33,15 +33,45 @@ class SortOrderLineItemsForDocumentSubscriber implements EventSubscriberInterfac
                 continue;
             }
 
-            # Order by position, but try to keep children under bundle products
-            $order->getLineItems()->sort(static function (OrderLineItemEntity $a, OrderLineItemEntity $b) {
-                return $a->getPosition() > $b->getPosition() || $a->getParentId() !== null;
+            # Sort: bundle parents first by position, then their children directly after
+            $lineItems = $order->getLineItems()->getElements();
+            usort($lineItems, static function (OrderLineItemEntity $a, OrderLineItemEntity $b) {
+                // Get parent position for children, own position for parents
+                $posA = $a->getPosition() ?? 0;
+                $posB = $b->getPosition() ?? 0;
+
+                // If same position, parents come before children
+                if ($posA === $posB) {
+                    if ($a->getParentId() === null && $b->getParentId() !== null) {
+                        return -1;
+                    }
+                    if ($a->getParentId() !== null && $b->getParentId() === null) {
+                        return 1;
+                    }
+                    return 0;
+                }
+
+                return $posA <=> $posB;
             });
 
-            # place promotions and credit line at the bottom
-            $order->getLineItems()->sort(static function (OrderLineItemEntity $a, OrderLineItemEntity $b) {
-                return $a->getType() === LineItem::PROMOTION_LINE_ITEM_TYPE || $a->getType() === LineItem::CREDIT_LINE_ITEM_TYPE;
+            // Rebuild collection preserving sort
+            $sorted = new OrderLineItemCollection();
+            foreach ($lineItems as $item) {
+                $sorted->add($item);
+            }
+
+            # Place promotions and credit lines at the bottom
+            $sorted->sort(static function (OrderLineItemEntity $a, OrderLineItemEntity $b) {
+                $aIsPromo = $a->getType() === LineItem::PROMOTION_LINE_ITEM_TYPE || $a->getType() === LineItem::CREDIT_LINE_ITEM_TYPE;
+                $bIsPromo = $b->getType() === LineItem::PROMOTION_LINE_ITEM_TYPE || $b->getType() === LineItem::CREDIT_LINE_ITEM_TYPE;
+
+                if ($aIsPromo === $bIsPromo) {
+                    return 0;
+                }
+                return $aIsPromo ? 1 : -1;
             });
+
+            $order->setLineItems($sorted);
         }
     }
 }

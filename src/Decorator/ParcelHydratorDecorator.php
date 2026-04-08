@@ -62,6 +62,16 @@ class ParcelHydratorDecorator extends ParcelHydrator
         Context $context,
     ): Parcel
     {
+        // Defensive fallback: if Pickware's ProductSetBundle autoloader fails,
+        // delegate to the decorated (original) hydrator to prevent document generation crashes.
+        try {
+            if (class_exists('Pickware\ProductSetBundle\Order\OrderUpdater', false) === false) {
+                // Trigger autoload check — if it fails, use decorated hydrator
+                @class_exists('Pickware\ProductSetBundle\Order\OrderUpdater');
+            }
+        } catch (\Throwable $e) {
+            return $this->decorated->hydrateParcelFromOrder($orderId, $config, $context);
+        }
         // Consider inheritance when fetching products for inherited fields (e.g. name, weight)
         $orderContext = $this->contextFactory->deriveOrderContext($orderId, $context);
         $orderContext->setConsiderInheritance(true);
